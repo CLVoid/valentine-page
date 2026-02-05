@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffb6c1; /* pink background */
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px #ff69b4;
+      margin-bottom: 50px;
+    }
+
+    button {
+      padding: 15px 40px;
+      margin: 20px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #no {
+      background-color: #fff;
+      color: #ff69b4;
+      position: relative;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      text-align: center;
+    }
+
+    #popup img {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #ff69b4;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 182, 193, 0.7);
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <h1>Will you be my Valentine? 💖</h1>
+  <div>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div id="overlay"></div>
+  <div id="popup">
+    <h2>Yay! ❤️</h2>
+    <img src="graa.jpg" alt="Me">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const popup = document.getElementById('popup');
+    const overlay = document.getElementById('overlay');
+
+    // Make "No" button move randomly
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // Show popup on Yes
+    yesBtn.addEventListener('click', () => {
+      overlay.style.display = 'block';
+      popup.style.display = 'block';
+    });
+
+    // Optional: hide popup if clicked outside
+    overlay.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      popup.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
